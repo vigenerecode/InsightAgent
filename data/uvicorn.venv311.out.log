@@ -1,0 +1,20 @@
+INFO:     127.0.0.1:8257 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8258 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8259 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4160 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1805 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8921 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9830 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9830 - "GET /assets/styles.css?v=project-docs-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2266 - "GET /assets/app.js?v=project-docs-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2266 - "GET /api/semantic/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2266 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:1304 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1304 - "GET /assets/styles.css?v=project-docs-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5440 - "GET /assets/app.js?v=project-docs-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5440 - "GET /api/semantic/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5440 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:3081 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3081 - "GET /assets/styles.css?v=project-docs-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11889 - "GET /assets/app.js?v=project-docs-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11889 - "GET /api/semantic/summary HTTP/1.1" 200 OK

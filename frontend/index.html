@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InsightAgent</title>
+    <link rel="stylesheet" href="/assets/styles.css?v=project-docs-1" />
+  </head>
+  <body data-page="home">
+    <header class="top-header">
+      <div class="top-brand">InsightAgent</div>
+      <nav class="top-tabs" aria-label="页面">
+        <button class="page-tab is-active" data-page-target="home" type="button">Home</button>
+        <button class="page-tab" data-page-target="workbench" type="button">Workbench</button>
+        <button class="page-tab" data-page-target="help" type="button">Docs</button>
+      </nav>
+    </header>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="工作区配置">
+        <div class="brand">
+          <div class="brand-mark">IA</div>
+          <div>
+            <div class="brand-name">InsightAgent</div>
+            <div class="brand-subtitle">Semantic NL2SQL</div>
+          </div>
+        </div>
+
+        <section class="sidebar-section" id="modelPanel">
+          <div class="section-title">模型配置</div>
+          <div class="segmented" role="group" aria-label="模型模式">
+            <button class="segment is-active" data-model-mode="default" type="button">默认</button>
+            <button class="segment" data-model-mode="custom" type="button">自定义</button>
+          </div>
+          <div class="model-status" id="modelStatus">离线模板 planner / 环境变量模型</div>
+          <div class="model-form" id="modelForm" hidden>
+            <label>
+              <span>供应商</span>
+              <input id="providerName" value="MiniMax" autocomplete="off" />
+            </label>
+            <label>
+              <span>备注</span>
+              <input id="providerNote" value="Coding Plan" autocomplete="off" />
+            </label>
+            <label>
+              <span>请求地址</span>
+              <input id="baseUrl" value="https://api.minimaxi.com/v1" autocomplete="off" />
+            </label>
+            <label>
+              <span>模型名称</span>
+              <input id="modelName" value="MiniMax-M2.7" autocomplete="off" />
+            </label>
+            <label>
+              <span>API key</span>
+              <input id="apiKey" type="password" placeholder="仅保存在当前浏览器页面" />
+            </label>
+            <button class="button button-primary" id="saveModel" type="button">保存模型</button>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-title">示例问题</div>
+          <div class="prompt-list" id="demoQuestions"></div>
+        </section>
+
+        <section class="sidebar-section sidebar-note">
+          <div class="section-title">当前数据源</div>
+          <div id="sidebarDatasource">Demo DuckDB</div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="page is-active home-page" id="homePage">
+          <section class="home-hero" aria-label="InsightAgent 主视觉">
+            <canvas id="orientalHeroCanvas" class="home-canvas" aria-hidden="true"></canvas>
+            <div class="home-hero-content">
+              <h1>InsightAgent</h1>
+            </div>
+          </section>
+
+          <section class="home-feature-band">
+            <div class="home-section-index">Project / 01</div>
+            <div class="home-section-copy">
+              <h2>一个面向数据分析岗位展示的 AI 数据分析 Agent</h2>
+              <p>
+                InsightAgent 把自然语言问题、业务语义层、只读 SQL 校验、DuckDB 执行和分析解读组织成一条可追溯链路。
+                它不是让模型直接猜数据库结构，而是先把业务含义编码进语义层，再让 Agent 在受控上下文中工作。
+              </p>
+            </div>
+          </section>
+
+          <section class="home-feature-grid" aria-label="项目特色">
+            <article class="home-feature-item">
+              <span>01</span>
+              <h3>语义层约束</h3>
+              <p>用 `semantic_layer/semantic.yml` 定义模型、字段、指标、同义词、关系和业务规则，让 NL2SQL 有明确上下文。</p>
+            </article>
+            <article class="home-feature-item">
+              <span>02</span>
+              <h3>SQLGuard 安全边界</h3>
+              <p>只允许单条 `SELECT`，限制表白名单，自动补 `LIMIT`，并通过只读 DuckDB 执行，降低误操作风险。</p>
+            </article>
+            <article class="home-feature-item">
+              <span>03</span>
+              <h3>CSV 档案卡</h3>
+              <p>上传报表后生成结构化档案卡，确认字段含义、SQL 列名和同义词，再进入上传数据源问答。</p>
+            </article>
+            <article class="home-feature-item">
+              <span>04</span>
+              <h3>可追溯 Trace</h3>
+              <p>每次回答都展示 SQL、表格、推荐图表和 Trace，面试或演示时可以解释 Agent 的每一步。</p>
+            </article>
+          </section>
+
+          <section class="home-timeline">
+            <div class="home-section-index">Pipeline / 02</div>
+            <div class="timeline-steps">
+              <div><strong>Prompt</strong><span>用户提出业务问题</span></div>
+              <div><strong>Retrieve</strong><span>检索语义层上下文</span></div>
+              <div><strong>Plan</strong><span>离线 planner 或可选 LLM 生成 SQL</span></div>
+              <div><strong>Guard</strong><span>SQLGuard 校验并限制执行范围</span></div>
+              <div><strong>Explain</strong><span>返回结论、图表、洞察和 Trace</span></div>
+            </div>
+          </section>
+
+          <section class="home-feature-band home-feature-band-last">
+            <div class="home-section-index">System / 03</div>
+            <div class="home-section-copy">
+              <h2>适合展示，也适合继续扩展</h2>
+              <p>
+                项目同时提供 FastAPI 接口和 Open Design 风格前端，内置 demo 电商数仓、上传 CSV 工作流、评测问题集、
+                Agent Memory 档案卡和模型配置入口。后续可以继续扩展 PostgreSQL、多数据源、报表 notebook 或更严格的评测体系。
+              </p>
+              <button class="button home-doc-button" data-page-target="help" type="button">阅读完整帮助文档</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="workbenchPage">
+          <header class="hero">
+            <div>
+              <div class="eyebrow">Open Design Frontend</div>
+              <h1>受语义层约束的数据分析工作台</h1>
+              <p>
+                这个前端不再依赖 Streamlit，由 FastAPI 托管静态页面，继续调用现有 NL2SQL、
+                SQLGuard、DuckDB 和报表解读接口。
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="button button-primary" id="focusQuestion" type="button">开始提问</button>
+              <button class="button" data-page-target="help" type="button">查看帮助</button>
+            </div>
+          </header>
+
+          <section class="status-grid" aria-label="当前状态">
+            <article class="status-card">
+              <div class="metric-label">数据源</div>
+              <div class="metric-value" id="statusDatasource">Demo DuckDB</div>
+              <div class="metric-note">上传 CSV 后会切到当前报表</div>
+            </article>
+            <article class="status-card">
+              <div class="metric-label">模型</div>
+              <div class="metric-value" id="statusModel">默认 planner</div>
+              <div class="metric-note">SQL 始终经过 SQLGuard</div>
+            </article>
+            <article class="status-card">
+              <div class="metric-label">会话轮次</div>
+              <div class="metric-value" id="statusRounds">0</div>
+              <div class="metric-note">保存在当前浏览器页面</div>
+            </article>
+            <article class="status-card">
+              <div class="metric-label">语义模型</div>
+              <div class="metric-value" id="statusSemantic">加载中</div>
+              <div class="metric-note">来自 semantic_layer/semantic.yml</div>
+            </article>
+          </section>
+
+          <div class="tabbar" role="tablist" aria-label="工作区">
+            <button class="tab is-active" data-workspace-tab="chat" type="button">问答分析</button>
+            <button class="tab" data-workspace-tab="upload" type="button">上传报表</button>
+            <button class="tab" data-workspace-tab="semantic" type="button">语义层</button>
+          </div>
+
+          <section class="workspace-panel is-active" id="chatTab">
+            <div class="callout">
+              <strong>建议流程：</strong>先点一个示例问题，查看回答、SQL、表格、图表和 Trace，再继续追问。
+            </div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+            <form class="question-form" id="questionForm">
+              <input id="questionInput" autocomplete="off" placeholder="请输入业务数据问题，例如：上个月 GMV 和环比是多少？" />
+              <button class="button button-primary" type="submit">发送</button>
+            </form>
+          </section>
+
+          <section class="workspace-panel" id="uploadTab">
+            <div class="split-layout">
+              <div>
+                <h2>上传 CSV 报表</h2>
+                <p class="muted">
+                  上传后会生成报表画像、自动解读，并注册成可问答的数据源。上传内容写入
+                  <code>data/uploads</code>，用于当前项目本地演示。
+                </p>
+              </div>
+              <label class="upload-box">
+                <input id="csvInput" type="file" accept=".csv,text/csv" />
+                <span>选择 CSV 文件</span>
+              </label>
+            </div>
+            <div id="uploadState" class="empty-state">尚未上传文件。</div>
+            <div id="uploadResults" class="upload-results" hidden>
+              <section>
+                <h3>结构化档案卡</h3>
+                <p class="muted">确认前不会为上传 CSV 生成 SQL；请检查每个表头的含义和同义词。</p>
+                <div class="profile-model-panel">
+                  <div class="profile-model-header">
+                    <div>
+                      <h4>表头语义理解模型</h4>
+                      <p class="muted">默认跟随生成 SQL 的模型；也可以为 CSV 文件理解单独配置模型。</p>
+                    </div>
+                    <button class="button button-primary" id="generateProfileWithLlm" type="button">
+                      使用大模型进行语义理解
+                    </button>
+                  </div>
+                  <div class="segmented segmented-inline" role="group" aria-label="CSV 理解模型模式">
+                    <button class="segment is-active" data-csv-model-mode="sql" type="button">跟随 SQL 模型</button>
+                    <button class="segment" data-csv-model-mode="custom" type="button">自定义理解模型</button>
+                  </div>
+                  <div class="model-form model-form-inline" id="csvModelForm" hidden>
+                    <label>
+                      <span>供应商</span>
+                      <input id="csvProviderName" value="MiniMax" autocomplete="off" />
+                    </label>
+                    <label>
+                      <span>备注</span>
+                      <input id="csvProviderNote" value="CSV Semantic" autocomplete="off" />
+                    </label>
+                    <label>
+                      <span>请求地址</span>
+                      <input id="csvBaseUrl" value="https://api.minimaxi.com/v1" autocomplete="off" />
+                    </label>
+                    <label>
+                      <span>模型名称</span>
+                      <input id="csvModelName" value="MiniMax-M2.7" autocomplete="off" />
+                    </label>
+                    <label>
+                      <span>API key</span>
+                      <input id="csvApiKey" type="password" placeholder="仅用于理解当前 CSV" />
+                    </label>
+                  </div>
+                  <div class="model-status" id="profileModelStatus">上传 CSV 后可调用大模型刷新字段含义。</div>
+                </div>
+                <div id="profileCardPanel"></div>
+              </section>
+              <section>
+                <h3>数据预览</h3>
+                <div id="csvStats" class="mini-grid"></div>
+                <div id="csvPreview"></div>
+              </section>
+              <section>
+                <h3>自动解读</h3>
+                <p id="reportSummary"></p>
+                <div class="insight-columns">
+                  <div>
+                    <h4>关键发现</h4>
+                    <ul id="reportInsights"></ul>
+                  </div>
+                  <div>
+                    <h4>异常提示</h4>
+                    <ul id="reportAnomalies"></ul>
+                  </div>
+                  <div>
+                    <h4>下一步分析</h4>
+                    <ul id="reportNextSteps"></ul>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="workspace-panel" id="semanticTab">
+            <div class="split-layout">
+              <div>
+                <h2>语义层摘要</h2>
+                <p class="muted">Agent 根据语义层检索上下文，不直接让模型盲猜原始表结构。</p>
+              </div>
+              <button class="button" id="reloadSemantic" type="button">刷新摘要</button>
+            </div>
+            <div id="semanticSummary" class="semantic-grid"></div>
+          </section>
+        </section>
+
+        <section class="page" id="helpPage">
+          <header class="hero">
+            <div>
+              <div class="eyebrow">Help Center</div>
+              <h1>帮助文档</h1>
+              <p>
+                快速开始、网站使用、API 调用、语义层说明和故障排查都在这里，用户不需要再打开项目源文件。
+              </p>
+            </div>
+          </header>
+
+          <section class="doc-grid">
+            <article class="doc-card">
+              <div class="metric-label">Product</div>
+              <h3>语义层驱动的数据分析 Agent</h3>
+              <p>把自然语言问题转成受控 SQL，并返回可解释的数据结论、表格、图表和 Trace。</p>
+            </article>
+            <article class="doc-card">
+              <div class="metric-label">Frontend</div>
+              <h3>Open Design 风格前端</h3>
+              <p>FastAPI 直接托管静态页面，包含首页、分析工作台、上传报表和帮助文档。</p>
+            </article>
+            <article class="doc-card">
+              <div class="metric-label">Memory</div>
+              <h3>结构化档案卡</h3>
+              <p>上传 CSV 后先确认字段含义和 SQL 列名，再让 Agent 基于该报表生成 SQL。</p>
+            </article>
+          </section>
+
+          <div class="tabbar" role="tablist" aria-label="帮助文档">
+            <button class="tab is-active" data-doc-tab="overview" type="button">项目总览</button>
+            <button class="tab" data-doc-tab="quick" type="button">快速开始</button>
+            <button class="tab" data-doc-tab="features" type="button">核心功能</button>
+            <button class="tab" data-doc-tab="csv" type="button">CSV 工作流</button>
+            <button class="tab" data-doc-tab="architecture" type="button">架构与安全</button>
+            <button class="tab" data-doc-tab="api" type="button">API 调用</button>
+            <button class="tab" data-doc-tab="trouble" type="button">故障排查</button>
+          </div>
+
+          <section class="doc-panel is-active" id="overviewDoc">
+            <h2>项目总览</h2>
+            <div class="doc-rich">
+              <p>
+                InsightAgent 是一个面向数据分析岗位、AI Agent 项目展示和 NL2SQL 工程实践的完整 demo。
+                它的核心目标是：让用户用自然语言提出业务问题，系统在语义层约束下生成安全 SQL，
+                只读执行查询，并返回自然语言结论、查询表格、推荐图表、分析洞察和可审计 Trace。
+              </p>
+              <p>
+                项目采用“语义层优先”的设计，不把原始表结构直接交给模型猜测。开发者先在
+                <code>semantic_layer/semantic.yml</code> 中定义业务模型、字段、指标、同义词、关系和业务规则；
+                Agent 根据问题检索相关语义上下文，再由离线 planner 或可选的 OpenAI-compatible 模型生成候选 SQL。
+              </p>
+              <p>
+                默认 demo 数据是一个可复现的电商数仓，包含用户、订单、订单明细、商品、访问会话和退款数据。
+                它能回答 GMV、订单数、活跃用户、客单价、退款率、转化率、品类排行、渠道拆分、趋势变化等常见业务分析问题。
+              </p>
+            </div>
+          </section>
+
+          <section class="doc-panel" id="quickDoc">
+            <h2>快速开始</h2>
+            <p>
+              当前版本不再使用 Streamlit。只需要启动 FastAPI，后端 API 和前端页面都会由同一个服务提供。
+            </p>
+            <pre><code>cd InsightAgent
+.\.venv\Scripts\Activate.ps1
+uv pip install -e ".[dev]"
+python scripts/build_demo_data.py
+pytest
+uvicorn app.main:app --reload --port 8000</code></pre>
+            <p>打开 <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a> 即可进入新前端。</p>
+            <p>
+              如果本地还没有 demo 数据库，必须先运行 <code>python scripts/build_demo_data.py</code>。
+              建议每次重要修改后运行 <code>pytest</code>，当前测试覆盖 Agent、SQLGuard、CSV 数据源、前端托管和 API 边界。
+            </p>
+          </section>
+
+          <section class="doc-panel" id="featuresDoc">
+            <h2>核心功能与项目特色</h2>
+            <div class="doc-feature-list">
+              <section>
+                <h3>自然语言转 SQL</h3>
+                <p>
+                  用户可以直接输入业务问题，例如“上个月 GMV 和环比是多少？”“哪个品类退款率最高？”
+                  “最近 30 天转化率趋势如何？”。系统会把问题映射到语义层中的指标、表、字段和业务规则。
+                </p>
+              </section>
+              <section>
+                <h3>语义层约束</h3>
+                <p>
+                  语义层定义了模型、字段、主键、关系、指标表达式、同义词和业务规则。它让 Agent 理解“GMV”
+                  “营收”“销售额”可以指向同一类业务指标，也让“最近 30 天”使用数据集最大日期而不是系统当前日期。
+                </p>
+              </section>
+              <section>
+                <h3>离线 planner 与可选 LLM planner</h3>
+                <p>
+                  默认离线 planner 不需要 API key，适合稳定演示和面试。配置 MiniMax 或其他 OpenAI-compatible 模型后，
+                  LLM 可以先生成候选 SQL，但所有 SQL 仍必须通过 SQLGuard。
+                </p>
+              </section>
+              <section>
+                <h3>结果解释与图表推荐</h3>
+                <p>
+                  每次回答都会给出自然语言结论、关键洞察、SQL、表格、推荐图表和 Trace。前端会根据 chart spec
+                  渲染柱状图、折线图或散点图；不适合图表的数据会保持表格展示。
+                </p>
+              </section>
+              <section>
+                <h3>Open Design 风格前端</h3>
+                <p>
+                  前端由 FastAPI 托管原生 HTML/CSS/JS，不再依赖 Streamlit。页面包含东方美学主视觉、分析工作台、
+                  上传报表、语义层摘要和帮助文档。
+                </p>
+              </section>
+            </div>
+          </section>
+
+          <section class="doc-panel" id="csvDoc">
+            <h2>上传 CSV 与结构化档案卡</h2>
+            <div class="doc-rich">
+              <p>
+                上传 CSV 后，前端会调用 <code>/api/datasources/csv</code> 保存文件并注册为本地可问答数据源。
+                后端会对列名进行 SQL 安全化处理，例如把带空格、特殊字符或保留字的表头转换成可执行 SQL 列名。
+              </p>
+              <p>
+                系统会生成结构化档案卡，内容包括原始表头、SQL 列名、字段类型、字段角色、精确含义和同义词。
+                用户可以手动修改字段角色和含义，也可以点击“使用大模型进行语义理解”，让模型根据样例值重写字段描述。
+              </p>
+              <p>
+                确认档案卡之前，上传数据源不会进入 SQL 问答。这是为了避免模型误读表头，尤其是报表字段名称很短、
+                含义依赖业务背景或存在同名字段时。确认后的档案卡会写入本地 JSON memory，后续问答会把它注入 planner。
+              </p>
+              <p>
+                同时，系统会调用 <code>/api/report/interpret</code> 生成报表摘要、关键发现、异常提示和下一步建议，
+                并在页面中展示前 50 行预览、行列数量和基础画像。
+              </p>
+            </div>
+          </section>
+
+          <section class="doc-panel" id="architectureDoc">
+            <h2>架构、Memory 与安全边界</h2>
+            <div class="doc-feature-list">
+              <section>
+                <h3>后端架构</h3>
+                <p>
+                  FastAPI 提供统一入口，核心 API 包括聊天问答、CSV 注册、档案卡生成与确认、报表解读和语义层摘要。
+                  Agent 内部流程包含语义检索、SQL 生成、SQLGuard 校验、DuckDB 执行、洞察生成和图表推荐。
+                </p>
+              </section>
+              <section>
+                <h3>Agent Memory 四层</h3>
+                <p>
+                  会话元数据只用于当前请求；结构化档案卡持久化到本地 JSON；近期摘要只保存表、列和话题标签；
+                  前端对话使用滑动窗口，避免无限增长。
+                </p>
+              </section>
+              <section>
+                <h3>SQL 安全</h3>
+                <p>
+                  SQLGuard 只允许单条 SELECT，禁止 DDL/DML、多语句和未知表，自动追加 LIMIT。
+                  数据库查询通过只读 DuckDB 客户端执行，上传 CSV 会被转换成独立 DuckDB 数据源。
+                </p>
+              </section>
+              <section>
+                <h3>可测试性</h3>
+                <p>
+                  项目包含单元测试和集成测试，覆盖语义层加载、SQLGuard、Agent 回答、MiniMax planner、CSV 数据源、
+                  前端首页托管和 API 边界。评测集包含 30 条面试友好的分析问题。
+                </p>
+              </section>
+            </div>
+          </section>
+
+          <section class="doc-panel" id="apiDoc">
+            <h2>API 调用</h2>
+            <p>所有接口都挂在同一个 FastAPI 服务下，默认地址为 <code>http://127.0.0.1:8000</code>。</p>
+            <pre><code>Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/chat `
+  -ContentType "application/json" `
+  -Body '{"question":"上个月 GMV 和环比是多少？"}'</code></pre>
+            <div class="endpoint-list">
+              <div><strong>POST</strong> <code>/api/chat</code><span>自然语言数据问答</span></div>
+              <div><strong>POST</strong> <code>/api/datasources/csv</code><span>注册上传 CSV 数据源</span></div>
+              <div><strong>POST</strong> <code>/api/datasources/profile-card/generate</code><span>使用大模型生成表头语义描述</span></div>
+              <div><strong>POST</strong> <code>/api/report/interpret</code><span>CSV 报表解读</span></div>
+              <div><strong>GET</strong> <code>/api/semantic/summary</code><span>查看语义层摘要</span></div>
+            </div>
+            <div class="doc-rich">
+              <p>
+                <code>/api/chat</code> 接收 question、session_id、datasource_id、session_metadata 和可选 model_provider。
+                当 datasource_id 为 <code>duckdb-local</code> 时使用 demo 数仓；当 datasource_id 为 <code>csv:...</code> 时使用上传 CSV 数据源。
+              </p>
+              <p>
+                <code>/api/datasources/profile-card/generate</code> 用于为 CSV 表头生成更精确的业务含义。
+                如果未传 model_provider，会使用规则草稿；如果传入 OpenAI-compatible 模型配置，则由模型根据样例值重写字段描述。
+              </p>
+            </div>
+          </section>
+
+          <section class="doc-panel" id="troubleDoc">
+            <h2>故障排查</h2>
+            <ul>
+              <li>数据库缺失：运行 <code>python scripts/build_demo_data.py</code>。</li>
+              <li>模型超时：检查 API key、请求地址、账号额度和网络；离线 planner 可继续演示。</li>
+              <li><code>LIMIT 200</code> 提示：这是 SQLGuard 的安全限制，不是错误。</li>
+              <li>CSV 没有图表：文件可能没有数值列，仍会保留表格和文本解读。</li>
+              <li>上传 CSV 问答不可用：请先确认结构化档案卡，确认前系统不会为该上传数据源生成 SQL。</li>
+              <li>表格过宽：页面会把宽表格限制在表格容器内横向滚动，不应该撑开整体版心。</li>
+            </ul>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/app.js?v=project-docs-1" type="module"></script>
+  </body>
+</html>

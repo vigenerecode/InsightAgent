@@ -1,0 +1,52 @@
+{
+  "card_id": "profile-c792c674ceec29c9",
+  "column_count": 2,
+  "column_mapping": {
+    "Country": "country",
+    "Sales": "sales"
+  },
+  "columns": [
+    {
+      "date_format": null,
+      "meaning": "CSV column 'Country' from smoke.csv; use SQL column country when the user refers to this header.",
+      "original_header": "Country",
+      "sample_values": [
+        "US",
+        "CN"
+      ],
+      "semantic_role": "text",
+      "sql_column": "country",
+      "synonyms": [
+        "Country",
+        "country"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "CSV column 'Sales' from smoke.csv; use SQL column sales when the user refers to this header.",
+      "original_header": "Sales",
+      "sample_values": [
+        "10",
+        "20"
+      ],
+      "semantic_role": "measure",
+      "sql_column": "sales",
+      "synonyms": [
+        "Sales",
+        "sales"
+      ],
+      "type": "INTEGER"
+    }
+  ],
+  "confirmed": true,
+  "created_at": "2026-05-06T07:00:18.952964Z",
+  "dataset_description": "Uploaded CSV file smoke.csv.",
+  "datasource_id": "csv:data/uploads/smoke-c1637b1c76b7.csv",
+  "generated_by": "user",
+  "row_count": 2,
+  "session_id": "frontend-session",
+  "source_name": "smoke.csv",
+  "table_name": "uploaded_data",
+  "updated_at": "2026-05-06T07:00:18.967322Z"
+}

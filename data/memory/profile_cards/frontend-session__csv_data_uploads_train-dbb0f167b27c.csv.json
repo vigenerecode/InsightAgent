@@ -1,0 +1,408 @@
+{
+  "card_id": "profile-55071f90164300d5",
+  "column_count": 18,
+  "column_mapping": {
+    "Category": "category",
+    "City": "city",
+    "Country": "country",
+    "Customer ID": "customer_id",
+    "Customer Name": "customer_name",
+    "Order Date": "order_date",
+    "Order ID": "order_id",
+    "Postal Code": "postal_code",
+    "Product ID": "product_id",
+    "Product Name": "product_name",
+    "Region": "region",
+    "Row ID": "row_id",
+    "Sales": "sales",
+    "Segment": "segment",
+    "Ship Date": "ship_date",
+    "Ship Mode": "ship_mode",
+    "State": "state",
+    "Sub-Category": "sub_category"
+  },
+  "columns": [
+    {
+      "date_format": null,
+      "meaning": "Sequential integer row identifier assigned to each record.",
+      "original_header": "Row ID",
+      "sample_values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "semantic_role": "identifier",
+      "sql_column": "row_id",
+      "synonyms": [
+        "Row ID",
+        "row id",
+        "row_id",
+        "row_index"
+      ],
+      "type": "INTEGER"
+    },
+    {
+      "date_format": null,
+      "meaning": "Unique identifier for an order.",
+      "original_header": "Order ID",
+      "sample_values": [
+        "CA-2017-152156",
+        "CA-2017-152156",
+        "CA-2017-138688",
+        "US-2016-108966",
+        "US-2016-108966"
+      ],
+      "semantic_role": "identifier",
+      "sql_column": "order_id",
+      "synonyms": [
+        "Order ID",
+        "order id",
+        "order_id",
+        "order_no"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": "MM/DD/YYYY",
+      "meaning": "Date the order was placed.",
+      "original_header": "Order Date",
+      "sample_values": [
+        "08/11/2017",
+        "08/11/2017",
+        "12/06/2017",
+        "11/10/2016",
+        "11/10/2016"
+      ],
+      "semantic_role": "date",
+      "sql_column": "order_date",
+      "synonyms": [
+        "Order Date",
+        "order date",
+        "order_date",
+        "order_dt"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": "MM/DD/YYYY",
+      "meaning": "Date the order was shipped.",
+      "original_header": "Ship Date",
+      "sample_values": [
+        "11/11/2017",
+        "11/11/2017",
+        "16/06/2017",
+        "18/10/2016",
+        "18/10/2016"
+      ],
+      "semantic_role": "date",
+      "sql_column": "ship_date",
+      "synonyms": [
+        "Ship Date",
+        "ship date",
+        "ship_date",
+        "ship_dt"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Shipping method used for the order (e.g., Second Class, Standard Class).",
+      "original_header": "Ship Mode",
+      "sample_values": [
+        "Second Class",
+        "Second Class",
+        "Second Class",
+        "Standard Class",
+        "Standard Class"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "ship_mode",
+      "synonyms": [
+        "Ship Mode",
+        "ship mode",
+        "ship_mode",
+        "shipping_method"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Unique identifier for the customer.",
+      "original_header": "Customer ID",
+      "sample_values": [
+        "CG-12520",
+        "CG-12520",
+        "DV-13045",
+        "SO-20335",
+        "SO-20335"
+      ],
+      "semantic_role": "identifier",
+      "sql_column": "customer_id",
+      "synonyms": [
+        "Customer ID",
+        "customer id",
+        "customer_id",
+        "cust_id"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Full name of the customer.",
+      "original_header": "Customer Name",
+      "sample_values": [
+        "Claire Gute",
+        "Claire Gute",
+        "Darrin Van Huff",
+        "Sean O'Donnell",
+        "Sean O'Donnell"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "customer_name",
+      "synonyms": [
+        "Customer Name",
+        "customer name",
+        "customer_name",
+        "cust_name"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Customer segment classification (Consumer, Corporate, Home Office).",
+      "original_header": "Segment",
+      "sample_values": [
+        "Consumer",
+        "Consumer",
+        "Corporate",
+        "Consumer",
+        "Consumer"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "segment",
+      "synonyms": [
+        "Segment",
+        "segment",
+        "customer_segment"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Country where the order was placed (United States).",
+      "original_header": "Country",
+      "sample_values": [
+        "United States",
+        "United States",
+        "United States",
+        "United States",
+        "United States"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "country",
+      "synonyms": [
+        "Country",
+        "country",
+        "nation"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "City of the shipping address.",
+      "original_header": "City",
+      "sample_values": [
+        "Henderson",
+        "Henderson",
+        "Los Angeles",
+        "Fort Lauderdale",
+        "Fort Lauderdale"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "city",
+      "synonyms": [
+        "City",
+        "city",
+        "city_name"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "State of the shipping address.",
+      "original_header": "State",
+      "sample_values": [
+        "Kentucky",
+        "Kentucky",
+        "California",
+        "Florida",
+        "Florida"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "state",
+      "synonyms": [
+        "State",
+        "state",
+        "state_province"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Postal (ZIP) code of the shipping address.",
+      "original_header": "Postal Code",
+      "sample_values": [
+        "42420.0",
+        "42420.0",
+        "90036.0",
+        "33311.0",
+        "33311.0"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "postal_code",
+      "synonyms": [
+        "Postal Code",
+        "postal code",
+        "postal_code",
+        "zipcode"
+      ],
+      "type": "DOUBLE"
+    },
+    {
+      "date_format": null,
+      "meaning": "Geographic region of the order (South, West, Central, East).",
+      "original_header": "Region",
+      "sample_values": [
+        "South",
+        "South",
+        "West",
+        "South",
+        "South"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "region",
+      "synonyms": [
+        "Region",
+        "region",
+        "sales_region"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Unique identifier for the product.",
+      "original_header": "Product ID",
+      "sample_values": [
+        "FUR-BO-10001798",
+        "FUR-CH-10000454",
+        "OFF-LA-10000240",
+        "FUR-TA-10000577",
+        "OFF-ST-10000760"
+      ],
+      "semantic_role": "identifier",
+      "sql_column": "product_id",
+      "synonyms": [
+        "Product ID",
+        "product id",
+        "product_id",
+        "item_id"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Product category (Furniture, Office Supplies, Technology).",
+      "original_header": "Category",
+      "sample_values": [
+        "Furniture",
+        "Furniture",
+        "Office Supplies",
+        "Furniture",
+        "Office Supplies"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "category",
+      "synonyms": [
+        "Category",
+        "category",
+        "product_category"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Product sub-category (Bookcases, Chairs, Labels, Tables, Storage, etc.).",
+      "original_header": "Sub-Category",
+      "sample_values": [
+        "Bookcases",
+        "Chairs",
+        "Labels",
+        "Tables",
+        "Storage"
+      ],
+      "semantic_role": "dimension",
+      "sql_column": "sub_category",
+      "synonyms": [
+        "Sub-Category",
+        "sub-category",
+        "sub_category",
+        "sub category",
+        "subcategory"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Full name of the product as listed in the catalog.",
+      "original_header": "Product Name",
+      "sample_values": [
+        "Bush Somerset Collection Bookcase",
+        "Hon Deluxe Fabric Upholstered Stacking Chairs, Rounded Back",
+        "Self-Adhesive Address Labels for Typewriters by Universal",
+        "Bretford CR4500 Series Slim Rectangular Table",
+        "Eldon Fold 'N Roll Cart System"
+      ],
+      "semantic_role": "text",
+      "sql_column": "product_name",
+      "synonyms": [
+        "Product Name",
+        "product name",
+        "product_name",
+        "product_title"
+      ],
+      "type": "VARCHAR"
+    },
+    {
+      "date_format": null,
+      "meaning": "Total monetary value of the transaction.",
+      "original_header": "Sales",
+      "sample_values": [
+        "261.96",
+        "731.94",
+        "14.62",
+        "957.5775",
+        "22.368"
+      ],
+      "semantic_role": "measure",
+      "sql_column": "sales",
+      "synonyms": [
+        "Sales",
+        "sales",
+        "revenue"
+      ],
+      "type": "DOUBLE"
+    }
+  ],
+  "confirmed": true,
+  "created_at": "2026-05-06T10:57:35.685993Z",
+  "dataset_description": "A dataset containing 9,800 sales transactions in the United States with details on orders, shipping, customers, products, and geographic locations.",
+  "datasource_id": "csv:data/uploads/train-dbb0f167b27c.csv",
+  "generated_by": "user",
+  "row_count": 9800,
+  "session_id": "frontend-session",
+  "source_name": "train.csv",
+  "table_name": "uploaded_data",
+  "updated_at": "2026-05-06T10:59:10.067866Z"
+}

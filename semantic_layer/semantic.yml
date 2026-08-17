@@ -1,0 +1,267 @@
+project:
+  name: InsightAgent Demo Commerce
+  dialect: duckdb
+  row_limit: 200
+  description: Demo semantic layer for an ecommerce analytics agent.
+
+models:
+  - name: users
+    table: users
+    description: Registered ecommerce users, including acquisition channel and city tier.
+    primary_key: user_id
+    columns:
+      - name: user_id
+        type: INTEGER
+        description: Unique user identifier.
+        synonyms: [用户ID, 用户编号]
+      - name: signup_date
+        type: DATE
+        description: Date when the user registered.
+        synonyms: [注册日期, 注册时间]
+      - name: acquisition_channel
+        type: VARCHAR
+        description: Marketing channel that acquired the user.
+        synonyms: [渠道, 来源渠道, 获客渠道]
+      - name: city_tier
+        type: VARCHAR
+        description: City tier of the user's location.
+        synonyms: [城市等级, 城市线级]
+      - name: gender
+        type: VARCHAR
+        description: User gender label in the demo data.
+        synonyms: [性别]
+
+  - name: products
+    table: products
+    description: Product catalog with category, brand, and list price.
+    primary_key: product_id
+    columns:
+      - name: product_id
+        type: INTEGER
+        description: Unique product identifier.
+        synonyms: [商品ID]
+      - name: category
+        type: VARCHAR
+        description: Product category.
+        synonyms: [品类, 类目, 商品类别]
+      - name: brand
+        type: VARCHAR
+        description: Product brand.
+        synonyms: [品牌]
+      - name: list_price
+        type: DOUBLE
+        description: Product list price.
+        synonyms: [标价, 价格]
+
+  - name: orders
+    table: orders
+    description: Orders created by users, including status and payment channel.
+    primary_key: order_id
+    columns:
+      - name: order_id
+        type: INTEGER
+        description: Unique order identifier.
+        synonyms: [订单ID, 订单编号]
+      - name: user_id
+        type: INTEGER
+        description: User who placed the order.
+        synonyms: [用户ID]
+      - name: order_date
+        type: DATE
+        description: Date when the order was placed.
+        synonyms: [下单日期, 订单日期, 时间]
+      - name: status
+        type: VARCHAR
+        description: "Order status: paid, shipped, completed, cancelled."
+        synonyms: [订单状态]
+      - name: payment_method
+        type: VARCHAR
+        description: Payment method used by the buyer.
+        synonyms: [支付方式]
+
+  - name: order_items
+    table: order_items
+    description: Line items in each order, including unit price, quantity, and discount.
+    primary_key: item_id
+    columns:
+      - name: item_id
+        type: INTEGER
+        description: Unique order item identifier.
+        synonyms: [明细ID]
+      - name: order_id
+        type: INTEGER
+        description: Parent order identifier.
+        synonyms: [订单ID]
+      - name: product_id
+        type: INTEGER
+        description: Purchased product identifier.
+        synonyms: [商品ID]
+      - name: quantity
+        type: INTEGER
+        description: Number of units purchased.
+        synonyms: [数量, 件数]
+      - name: unit_price
+        type: DOUBLE
+        description: Actual unit sale price before line-level discount.
+        synonyms: [成交单价, 单价]
+      - name: discount_rate
+        type: DOUBLE
+        description: Discount rate applied to this item, between 0 and 1.
+        synonyms: [折扣率, 优惠率]
+
+  - name: sessions
+    table: sessions
+    description: Website or app visits, used for traffic and conversion analysis.
+    primary_key: session_id
+    columns:
+      - name: session_id
+        type: INTEGER
+        description: Unique session identifier.
+        synonyms: [访问ID, 会话ID]
+      - name: user_id
+        type: INTEGER
+        description: Visiting user identifier.
+        synonyms: [用户ID]
+      - name: session_date
+        type: DATE
+        description: Visit date.
+        synonyms: [访问日期, 会话日期]
+      - name: traffic_source
+        type: VARCHAR
+        description: Source of traffic for this session.
+        synonyms: [流量来源, 渠道]
+      - name: device
+        type: VARCHAR
+        description: Device type for the visit.
+        synonyms: [设备]
+      - name: converted
+        type: BOOLEAN
+        description: Whether the session converted into an order.
+        synonyms: [是否转化, 转化]
+
+  - name: refunds
+    table: refunds
+    description: Refund requests connected to order items.
+    primary_key: refund_id
+    columns:
+      - name: refund_id
+        type: INTEGER
+        description: Unique refund identifier.
+        synonyms: [退款ID]
+      - name: order_id
+        type: INTEGER
+        description: Refunded order identifier.
+        synonyms: [订单ID]
+      - name: item_id
+        type: INTEGER
+        description: Refunded item identifier.
+        synonyms: [明细ID]
+      - name: refund_date
+        type: DATE
+        description: Date when refund was requested.
+        synonyms: [退款日期]
+      - name: refund_amount
+        type: DOUBLE
+        description: Refunded amount.
+        synonyms: [退款金额]
+      - name: reason
+        type: VARCHAR
+        description: Refund reason category.
+        synonyms: [退款原因]
+
+relationships:
+  - name: orders_users
+    from_model: orders
+    from_column: user_id
+    to_model: users
+    to_column: user_id
+    type: many_to_one
+    description: Each order belongs to one user.
+  - name: order_items_orders
+    from_model: order_items
+    from_column: order_id
+    to_model: orders
+    to_column: order_id
+    type: many_to_one
+    description: Each order item belongs to one order.
+  - name: order_items_products
+    from_model: order_items
+    from_column: product_id
+    to_model: products
+    to_column: product_id
+    type: many_to_one
+    description: Each order item belongs to one product.
+  - name: sessions_users
+    from_model: sessions
+    from_column: user_id
+    to_model: users
+    to_column: user_id
+    type: many_to_one
+    description: Each session belongs to one user.
+  - name: refunds_order_items
+    from_model: refunds
+    from_column: item_id
+    to_model: order_items
+    to_column: item_id
+    type: many_to_one
+    description: Each refund points to one order item.
+
+metrics:
+  - name: gmv
+    expression: SUM(order_items.quantity * order_items.unit_price * (1 - order_items.discount_rate))
+    models: [orders, order_items]
+    grain: order_id
+    description: Gross merchandise value from paid, shipped, and completed orders before refunds.
+    synonyms: [GMV, 销售额, 营收, 成交额, 交易额, revenue, sales]
+    default_time_column: orders.order_date
+  - name: order_count
+    expression: COUNT(DISTINCT orders.order_id)
+    models: [orders]
+    grain: order_id
+    description: Number of distinct non-cancelled orders.
+    synonyms: [订单数, 下单量, order volume]
+    default_time_column: orders.order_date
+  - name: active_user_count
+    expression: COUNT(DISTINCT sessions.user_id)
+    models: [sessions]
+    grain: user_id
+    description: Number of users with at least one session.
+    synonyms: [活跃用户, 活跃人数, DAU, 用户活跃]
+    default_time_column: sessions.session_date
+  - name: aov
+    expression: SUM(order_items.quantity * order_items.unit_price * (1 - order_items.discount_rate)) / NULLIF(COUNT(DISTINCT orders.order_id), 0)
+    models: [orders, order_items]
+    grain: order_id
+    description: Average order value based on GMV divided by distinct orders.
+    synonyms: [客单价, 平均订单金额, average order value]
+    default_time_column: orders.order_date
+  - name: refund_rate
+    expression: SUM(refunds.refund_amount) / NULLIF(SUM(order_items.quantity * order_items.unit_price * (1 - order_items.discount_rate)), 0)
+    models: [refunds, order_items, orders]
+    grain: item_id
+    description: Refund amount divided by GMV for the comparable item/order scope.
+    synonyms: [退款率, 售后率, refund ratio]
+    default_time_column: refunds.refund_date
+  - name: conversion_rate
+    expression: SUM(CASE WHEN sessions.converted THEN 1 ELSE 0 END) * 1.0 / NULLIF(COUNT(*), 0)
+    models: [sessions]
+    grain: session_id
+    description: Share of sessions that converted into an order.
+    synonyms: [转化率, CVR, conversion]
+    default_time_column: sessions.session_date
+
+synonyms:
+  gmv: [销售额, 营收, 成交额, 交易额, revenue, sales]
+  order_count: [订单数, 下单量, 订单量]
+  active_user_count: [活跃用户, 活跃人数, DAU]
+  aov: [客单价, 平均订单金额]
+  refund_rate: [退款率, 售后率]
+  conversion_rate: [转化率, CVR]
+  category: [品类, 类目, 商品类别]
+  channel: [渠道, 来源, 流量来源]
+
+business_rules:
+  - GMV and order_count exclude cancelled orders unless the user explicitly asks about cancellations.
+  - Revenue trend questions default to daily granularity for periods under 90 days and monthly granularity otherwise.
+  - Recent 30 days means the max date in the demo database minus 29 days, not the wall-clock date.
+  - Refund rate should be interpreted together with category and refund reason when possible.
